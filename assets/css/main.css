@@ -31,6 +31,12 @@ body {
   line-height: 1.7;
   overflow-x: hidden;
 }
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
 body.menu-open {
   overflow: hidden;
 }
@@ -180,8 +186,7 @@ button {
   white-space: nowrap;
   color: #34404b;
 
-  transition:
-    color 0.25s ease;
+  transition: color 0.25s ease;
 }
 
 .desktop-nav a::after {
@@ -196,36 +201,21 @@ button {
   border-radius: 999px;
   background: var(--gold);
 
-  transform:
-    translateX(-50%)
-    scaleX(0);
+  transform: translateX(-50%) scaleX(0);
 
   transform-origin: center;
 
-  transition:
-    transform 0.28s
-    cubic-bezier(
-      0.22,
-      1,
-      0.36,
-      1
-    );
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .desktop-nav a.active,
-.desktop-nav a[
-  aria-current="location"
-] {
+.desktop-nav a[aria-current="location"] {
   color: var(--navy);
 }
 
 .desktop-nav a.active::after,
-.desktop-nav a[
-  aria-current="location"
-]::after {
-  transform:
-    translateX(-50%)
-    scaleX(1);
+.desktop-nav a[aria-current="location"]::after {
+  transform: translateX(-50%) scaleX(1);
 }
 
 @media (hover: hover) {
@@ -234,9 +224,7 @@ button {
   }
 
   .desktop-nav a:hover::after {
-    transform:
-      translateX(-50%)
-      scaleX(1);
+    transform: translateX(-50%) scaleX(1);
   }
 }
 
@@ -357,8 +345,7 @@ button {
   display: block;
 
   padding: 13px 14px;
-  border-bottom:
-    1px solid #edf0f2;
+  border-bottom: 1px solid #edf0f2;
   border-radius: 10px;
 
   color: #34404b;
@@ -383,33 +370,20 @@ button {
   border-radius: 999px;
   background: var(--gold);
 
-  transform:
-    translateY(-50%);
+  transform: translateY(-50%);
 
-  transition:
-    height 0.28s
-    cubic-bezier(
-      0.22,
-      1,
-      0.36,
-      1
-    );
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mobile-menu-inner > a.active,
-.mobile-menu-inner > a[
-  aria-current="location"
-] {
+.mobile-menu-inner > a[aria-current="location"] {
   color: var(--navy);
-  background:
-    rgba(214, 167, 74, 0.12);
+  background: rgba(214, 167, 74, 0.12);
   padding-right: 19px;
 }
 
 .mobile-menu-inner > a.active::before,
-.mobile-menu-inner > a[
-  aria-current="location"
-]::before {
+.mobile-menu-inner > a[aria-current="location"]::before {
   height: 26px;
 }
 .mobile-menu-actions {
@@ -1115,8 +1089,8 @@ button {
 .contact {
   background: #fff;
 }
-.phone-number{
-  text-align: right
+.phone-number {
+  text-align: right;
 }
 .contact-grid {
   display: grid;
@@ -1172,7 +1146,23 @@ button {
 }
 .hidden-field {
   position: absolute !important;
-  left: -9999px !important;
+
+  width: 1px !important;
+  height: 1px !important;
+
+  padding: 0 !important;
+  margin: -1px !important;
+
+  overflow: hidden !important;
+
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+
+  white-space: nowrap !important;
+  border: 0 !important;
+
+  left: auto !important;
+  right: auto !important;
 }
 .field-row {
   display: grid;
@@ -1274,7 +1264,7 @@ button {
   border-radius: 14px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
   font-size: 16px;
-  margin:8px;
+  margin: 8px;
 }
 .floating-whatsapp {
   padding: 0 16px;
@@ -1472,7 +1462,9 @@ button {
     scroll-padding-top: 78px;
   }
   .container {
-    width: min(100% - 28px, var(--container));
+    width: min(var(--container), calc(100% - 28px));
+
+    margin-inline: auto;
   }
   .site-header {
     padding: 8px 0;
@@ -1522,7 +1514,7 @@ button {
     padding-inline: 17px;
     font-size: 13px;
   }
-    /* main section[id] {
+  /* main section[id] {
     scroll-margin-top: 78px;
   } */
   .hero {
@@ -2762,7 +2754,7 @@ textarea {
   }
 }
 @media (max-width: 480px) {
-    .trust-grid {
+  .trust-grid {
     grid-template-columns: 1fr;
   }
   .trust-grid article:nth-child(2) {
@@ -2770,7 +2762,7 @@ textarea {
   }
   .trust-grid article:nth-child(-n + 2) {
     border-bottom: 1px solid var(--line);
-  }  
+  }
   .areas-grid {
     grid-template-columns: 1fr 1fr;
     gap: 9px;
@@ -2879,7 +2871,10 @@ textarea {
 
 /* No independent image/text animation: the entire article is the moving layer. */
 .execution-story.is-card-stack .execution-slide-media img,
-.execution-story.is-card-stack .execution-slide.is-active .execution-slide-media img {
+.execution-story.is-card-stack
+  .execution-slide.is-active
+  .execution-slide-media
+  img {
   transform: none !important;
   transition: none !important;
 }
@@ -2930,7 +2925,9 @@ textarea {
     line-height: 1.42;
   }
 
-  .execution-story.is-card-stack .execution-slide-copy > p:not(.execution-slide-kicker) {
+  .execution-story.is-card-stack
+    .execution-slide-copy
+    > p:not(.execution-slide-kicker) {
     margin-top: 10px;
     font-size: 12.5px;
     line-height: 1.72;
@@ -2964,7 +2961,9 @@ textarea {
     font-size: 19px;
   }
 
-  .execution-story.is-card-stack .execution-slide-copy > p:not(.execution-slide-kicker) {
+  .execution-story.is-card-stack
+    .execution-slide-copy
+    > p:not(.execution-slide-kicker) {
     margin-top: 7px;
     font-size: 11.5px;
     line-height: 1.62;
@@ -3008,8 +3007,6 @@ textarea {
     visibility: visible !important;
   }
 }
-
-
 
 /* =========================================================
    TRUE FULL-CARD VERTICAL LAYERS
@@ -3113,7 +3110,9 @@ textarea {
   pointer-events: auto;
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity .22s ease, transform .22s ease;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
 }
 
 .execution-card-stack.is-stack-active .execution-stack-toolbar-inner {
@@ -3123,7 +3122,7 @@ textarea {
 
 @media (max-width: 900px) {
   .execution-stack-card {
-    grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.8fr);
   }
 }
 
